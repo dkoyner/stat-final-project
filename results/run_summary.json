@@ -1,0 +1,44 @@
+{
+  "raw_loaded_rows": 57025,
+  "study_rows_2019_2024": 52608,
+  "training_rows": 43370,
+  "validation_expected_hours": 8784,
+  "validation_scored_hours": 8595,
+  "validation_excluded_hours": 189,
+  "missing_utc_timestamps": 0,
+  "duplicate_utc_timestamps": 0,
+  "flagged_nonmissing_actuals": 7,
+  "chosen_lags_hours": [
+    48,
+    72,
+    168
+  ],
+  "input_variables": 7,
+  "encoded_features": 44,
+  "cv_folds": 5,
+  "cv_selection_mape": 5.3252239853099175,
+  "training_last_end_utc": "2023-12-30 05:00:00+00:00",
+  "validation_first_end_utc": "2024-01-01 06:00:00+00:00",
+  "validation_last_end_utc": "2025-01-01 05:00:00+00:00",
+  "holdout_2025_downloaded": false,
+  "holdout_2025_scored": false,
+  "seed": 4020,
+  "ols_intercept": 95922.77030407652,
+  "validation_exclusions_by_reason": {
+    "missing_or_invalid_actual": 47,
+    "missing_pjm": 48,
+    "missing_weekly": 47,
+    "missing_lag48": 47,
+    "missing_lag72": 47,
+    "missing_lag168": 47
+  },
+  "weekly_clock_fallbacks_2024": 1,
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit_learn": "1.5.1",
+    "scipy": "1.13.1",
+    "matplotlib": "3.9.2"
+  }
+}
