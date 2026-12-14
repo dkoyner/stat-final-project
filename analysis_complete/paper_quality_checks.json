@@ -1,0 +1,21 @@
+{
+  "submission_filename": "paper.pdf",
+  "pdf_pages": 7,
+  "main_text_pages": 6,
+  "video_link_page": 1,
+  "video_url": "https://www.youtube.com/watch?v=OA7ElgTJlOw",
+  "video_duration_seconds": 236,
+  "video_visibility_observed": "unlisted",
+  "video_page_accessible_signed_out": true,
+  "video_full_content_reviewed": false,
+  "first_page_visually_inspected": true,
+  "remaining_pages_pixel_identical_to_reviewed_draft": true,
+  "article_text_unchanged_except_video_line": true,
+  "test_prediction_hash_unchanged": true,
+  "private_repository_links_absent": true,
+  "unresolved_references": false,
+  "overfull_boxes": false,
+  "canvas_submission_performed": false,
+  "paper_sha256": "834e951fbe0174e427d7ba9b23c834bf2bce380d807fd2fc2c0b8df5088c6437",
+  "verified_at_utc": "2026-12-05T00:54:45.585033+00:00"
+}

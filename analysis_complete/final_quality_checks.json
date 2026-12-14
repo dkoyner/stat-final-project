@@ -1,0 +1,12 @@
+{
+  "pdf_pages": 7,
+  "main_text_pages": 6,
+  "all_pages_visually_inspected": true,
+  "unresolved_references": false,
+  "overfull_boxes": false,
+  "private_repository_links_removed": true,
+  "explicit_commit_references_removed": true,
+  "reported_key_results_present": true,
+  "test_prediction_hash_unchanged": true,
+  "verified_at_utc": "2026-12-05T00:54:57.102908+00:00"
+}
