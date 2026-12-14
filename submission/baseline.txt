@@ -1,0 +1,28 @@
+# How close can course methods get to PJM demand forecasts?
+
+## Group
+coolmathkids: Dwight, Reider, Veda.
+
+## Changes since the proposal
+Following the feedback, we compare all methods on identical 2024 hours, use paired weekly-block bootstrap intervals, and audit UTC alignment and daylight saving. No weather inputs. We keep 2025 for the final test.
+
+## Data
+EIA-930 PJM: 52,608 hourly observations for 2019-2024, plus 4,417 historical rows from July-December 2018 for initial lags. Target: demand (MW). Selected inputs: hour, weekday, month, federal-holiday indicator, and demand lagged 48, 72, 168 elapsed hours (7 variables; 44 encoded columns). Missing and EIA-flagged demand is excluded, never replaced by imputed values. Final fit: 43,370 rows. Common 2024 evaluation: 8,595/8,784 hours; 189 excluded for missing actuals, forecasts, or lag inputs (overlapping reasons).
+
+## Split
+Five expanding-window, time-ordered CV folds: validation quarters from 2022 Q4 through 2023 Q4, each trained on earlier data beginning in 2019 with a 48-hour embargo. Refit before 2024 with the same embargo; score 2024 as development validation. No shuffling. Seed 4020 for bootstrap; OLS/CV deterministic. No 2025 operating data downloaded or scored.
+
+## Baseline
+Ordinary least squares with calendar terms. Lag-set grid: {48}, {48,168}, {48,72,168} hours. CV minimizes pooled hourly MAPE and selects {48,72,168} (5.325% CV MAPE). Scaling is fitted within each training fold. Benchmarks: same local clock hour last week and PJM's published day-ahead forecast. At DST, duplicated prior clock hours are averaged; a nonexistent prior clock hour uses the 168-hour lag.
+
+## Result
+2024 MAPE: OLS 5.900% (95% interval 5.314-6.493%); last week 9.285% (7.921-10.454%); PJM 3.570% (3.408-3.746%). OLS MAE: 5,666 MW. OLS minus PJM: 2.331 percentage points (95% paired interval 1.809-2.858). We use 5,000 moving-block resamples of seven consecutive local days, pairing methods and weighting by valid hours. Intervals condition on fitted models, not future-year performance.
+
+## Issues found
+Seven nonmissing historical actuals were EIA-flagged anomalies; their replacements equal PJM forecasts, so using them as truth would bias evaluation. UTC timestamps are unique and complete. 2024 has 47 missing actuals and 48 missing forecasts. All lagged observations precede the assumed previous-day-noon issue time. Revised historical data do not establish exact real-time availability.
+
+## Next steps
+Proposed division before November 16: Reider checks data and reproducibility; Dwight tunes ridge/lasso in forward folds; Veda develops the paper outline and limitations; all review figures and explanations. Freeze final choices before opening 2025.
+
+## Code
+https://github.com/reiderEV/reider_dwight_ese4020/tree/baseline-checkpoint

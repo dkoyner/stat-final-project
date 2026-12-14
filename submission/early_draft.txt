@@ -1,0 +1,125 @@
+# Early paper draft — feasibility checkpoint
+
+Project: How close can course methods get to PJM demand forecasts?
+Group: coolmathkids — Dwight, Reider, Veda
+Prepared November 9, 2026 for the November 16 checkpoint.
+
+## Data acquired and loaded
+
+Source: U.S. Energy Information Administration, Form EIA-930.
+https://www.eia.gov/electricity/gridmonitor/
+https://www.eia.gov/electricity/930-content/about.html
+https://www.eia.gov/about/copyrights_reuse.php
+
+The public data contain aggregate balancing-authority demand and PJM's reported
+day-ahead forecast, with no individual-level observations. EIA allows reuse
+with attribution. The downloaded 2018 H2–2024 H2 balance files are cached with
+SHA-256 checksums. The extracted PJM table has 57,025 rows and 10 source/provenance
+columns: 52,608 study hours from 2019–2024 plus 4,417 warm-up hours in 2018 H2.
+
+The response is actual demand in MW. The selected design has seven variables:
+local hour, weekday, month, federal-holiday flag, and demand at 48-, 72-, and
+168-hour UTC lags. Encoding produces 44 predictor columns plus an intercept.
+The fit uses 43,370 eligible rows from 2019–2023 after validity filtering and a
+48-hour embargo. Common evaluation includes 8,595 of 8,784 hours in 2024.
+2025 operating data have not been downloaded or examined.
+
+UTC timestamps are unique and complete. Invalid values remain missing rather
+than being interpolated. EIA supplies imputed replacements for seven corrupted
+nonmissing historical demand readings, all equal to PJM forecasts; we exclude
+those readings instead of scoring against forecast-derived targets. The 47
+missing 2024 demand values occur on March 10 (22) and November 3 (25). There
+are 48 missing forecasts. Target/forecast/lag availability excludes 189 hours
+in total; overlapping flags are retained in results/row_audit.csv.
+
+## One reproducible baseline result
+
+Five forward folds validate on 2022 Q4 through 2023 Q4. The OLS lag-set grid is
+{48}, {48,168}, {48,72,168} hours; pooled CV MAPE selects all three (5.325%).
+Preprocessing is fitted only on each training fold. Refit on eligible pre-2024
+training data, then freeze coefficients throughout 2024. Using historical 2024
+values as lag inputs to later forecasts does not refit the model.
+
+Method                 MAPE (%)    95% block interval (%)     MAE (MW)
+Same hour last week      9.285          7.921–10.454               8,929
+OLS                      5.900          5.314–6.493                5,666
+PJM                      3.570          3.408–3.746                3,313
+
+All methods use identical hours. OLS minus PJM is 2.331 percentage points,
+with a paired 95% interval of 1.809–2.858 points. The interval is obtained from
+5,000 resamples of seven consecutive local-calendar days, seed 4020. Fourteen-
+and twenty-eight-day sensitivity checks also give a positive gap. Intervals
+condition on the fitted models and do not estimate 2025 performance.
+
+The figure submission/baseline.png presents annual errors and error by local
+hour. Code and saved predictions make every metric independently recomputable.
+The project now has an end-to-end baseline and can produce a paper even if
+more complex models fail to improve it.
+
+## Paper outline
+
+1. Abstract
+   State the question and no-weather information restriction. Describe the
+   time-ordered design and the final untouched-year comparison when available.
+   Do not present development-year scores as final-test findings.
+
+2. Introduction and motivation
+   Explain why hourly demand forecasts support grid operations and why a simple
+   reproducible comparison is useful. Define the measurable question as each
+   method's 2025 MAPE and paired gap to PJM on common hours.
+
+3. Related work and data documentation
+   Describe regression-based forecasting and seasonal benchmarks, citing sources
+   the authors have actually opened and checked. Cite EIA for demand/forecast
+   definitions, hour-ending timestamps, quality caveats, and reuse terms.
+   Add verified forecasting-method references before the final paper.
+
+4. Data and forecasting protocol
+   Explain PJM aggregation, 2019–2023 training, development on 2024, the untouched
+   2025 test, timestamp conventions, observed-holiday definition, issue-time
+   assumptions, quality masks, and all exclusion counts. Distinguish reported
+   historical values from archived real-time vintages.
+
+5. Methods
+   Define same-local-hour-last-week and OLS. Specify the feature matrix, exact
+   UTC lags, fold-local transformations, expanding-window validation, and grid.
+   Add ridge/lasso penalty selection and any optional tree comparison, with
+   matching information availability and fixed tuning budgets.
+
+6. Experiments and results
+   Show the current development baseline. After freezing all choices, score
+   2025 once. Report MAPE, MAE, paired gaps, and block-bootstrap intervals. Use
+   common-hour comparisons and diagnostics by local hour/month. Label every
+   exploratory analysis and discuss block-length sensitivity.
+
+7. Discussion and limitations
+   Discuss missing DST data, retrospective revisions, imperfect holiday proxies,
+   dependence assumptions, distribution shifts, and unequal information sets.
+   Interpret any gap honestly; it does not isolate weather's causal value.
+
+8. Conclusion
+   Answer the original question using final held-out results, including negative
+   or inconclusive outcomes. State the conditions under which conclusions hold.
+
+9. Acknowledgements, contributions, references, and appendix
+   Include the required AI-use statement and accurate member contributions.
+   Add reproducibility commands, hashes, hyperparameters, and extra diagnostics.
+   A future video script should allocate speaking time to all three members.
+
+## Work before the final evaluation
+
+Proposed division: Reider reviews source quality and independent reproduction;
+Dwight develops ridge/lasso comparisons; Veda develops the outline, references,
+and limitations; all members review the code and figure explanations. These
+are proposed assignments, not claims of completed individual contributions.
+
+Freeze model and reporting choices before requesting 2025. Then evaluate once,
+write the final paper in official NeurIPS style (six main-text pages maximum),
+and prepare a video no longer than five minutes with every member speaking.
+See docs/project_requirements.md for milestone dates and submission details.
+
+## AI assistance
+
+OpenAI Codex assisted with source review, pipeline implementation, executed
+experiments, validation checks, figure generation, and drafting these notes.
+Independent student reruns and source verification remain to be recorded.
