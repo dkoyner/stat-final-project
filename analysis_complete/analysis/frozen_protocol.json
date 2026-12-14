@@ -1,0 +1,67 @@
+{
+  "frozen_at_utc": "2026-11-30T21:59:30.920269+00:00",
+  "development_year": 2024,
+  "final_test_year": 2025,
+  "primary_model": "interaction",
+  "selection_basis": "Lowest pooled 2019-2023 cross-validation MAPE and lowest 2024 development MAPE; six-model 2024 selection may be optimistic.",
+  "model_settings": {
+    "ols": {},
+    "interaction": {},
+    "ridge": {
+      "alpha": 1000
+    },
+    "lasso": {
+      "alpha": 10
+    },
+    "forest": {
+      "max_depth": 16,
+      "min_samples_leaf": 1
+    }
+  },
+  "final_training": "2019-01-08 local through strictly before 2024-12-30 00:00 Eastern; 48-hour boundary embargo",
+  "final_training_n": 52392,
+  "lags_utc_hours": [
+    48,
+    72,
+    168
+  ],
+  "primary_benchmark": "Latest RTO load_frcstd_hist evaluated_at_utc at or before prior local-calendar-day 13:30 America/New_York; no EIA fallback; common available-hour sample.",
+  "forecast_cutoff_time": "13:30",
+  "timezone": "America/New_York",
+  "seed": 4020,
+  "forest_trees": 120,
+  "primary_metric": "Hourly MAPE percent; paired differences in percentage points.",
+  "secondary_metrics": [
+    "MAE MW",
+    "MAPE difference from additive OLS",
+    "PJM cutoff minus legacy nearest-24-hour benchmark on identical hours"
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 4020,
+    "interval": "95 percent percentile",
+    "blocks": "Nonoverlapping 7-local-calendar-day blocks anchored January 1, retaining the last partial block; resample blocks and divide error sums by resampled hour counts; same draws for paired comparisons.",
+    "sensitivity_days": [
+      14,
+      28
+    ]
+  },
+  "diagnostics": {
+    "high_load_threshold_mw": 110969.816,
+    "high_load_definition": "Actual load at least the 90th percentile of final training load; threshold fixed before test.",
+    "by": [
+      "local month",
+      "local hour"
+    ],
+    "holiday": "US federal observed holiday dates; descriptive point estimates only, too few independent days for reliable interval."
+  },
+  "prior_test_exposure": "The supplied repository includes a PJM-only exploratory summary using 2025. Course-model predictions and paired 2025 comparisons are first evaluated only after this freeze; the overall dataset was not completely unseen.",
+  "no_retuning_after_test": true,
+  "input_sha256": {
+    "pjm_hourly_panel_2019_2025.csv": "30d40c3a41792e7094a49a6e7762a31d660efeac6954342e7a4153b3bd5e8b5b",
+    "development.py": "a32342379db302f287ce33c638ef3024f037257e9df8aa9ef27a8d5ed8965e00",
+    "archive.py": "1147dee44d2d40344907129dd0a3fd8a5863d13305d5972bbf385f7f19767b17",
+    "cv_progress.json": "e14d5b27172b79cf8ed6a5aa26fcce5c51aaf7a398b7bc128923b4fc1ac691ea",
+    "forecast_vintages_2024.csv": "f225f86f16451a665bf9f696bdcab3083b339c2dd3ceae8c666da12a420793e3"
+  }
+}

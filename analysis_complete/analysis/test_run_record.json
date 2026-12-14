@@ -1,0 +1,10 @@
+{
+  "scored_at_utc": "2026-11-30T22:12:17.323090+00:00",
+  "frozen_protocol_sha256": "7e3be12729180f0fc300bfea60d2962813a66c4725b385fa2904707293c67a84",
+  "training_n": 52392,
+  "test_n": 8760,
+  "rto_forecast_vintages": 65574,
+  "test_actuals_match_latest_raw": true,
+  "prediction_sha256": "df88ca5906a21e70b79d9daba510e8e3781fe99957754492f5f19ea5c262b206",
+  "script_sha256": "22f4f30f942655c9d9768cb897f1966b324c38e74f7a3ab4b34ea968eef4b291"
+}

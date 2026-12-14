@@ -1,0 +1,19 @@
+{
+  "ols_independent_lstsq_max_difference_mw": 1.866137608885765e-07,
+  "ols_retained_rank": 44,
+  "ols_feature_count": 44,
+  "ols_relative_singular_cutoff": 1e-06,
+  "ols_smallest_singular_value": 9.272968493734565,
+  "ols_largest_singular_value": 5881798.833975257,
+  "interaction_independent_lstsq_max_difference_mw": 7.768685463815928e-07,
+  "interaction_retained_rank": 176,
+  "interaction_feature_count": 182,
+  "interaction_relative_singular_cutoff": 1e-06,
+  "interaction_smallest_singular_value": 1.2571415079648205,
+  "interaction_largest_singular_value": 5881798.833982408,
+  "min_hours_between_newest_input_interval_end_and_cutoff": 12.5,
+  "paired_bootstrap_independent_reconstruction_matches": true,
+  "all_saved_primary_metrics_recomputed": true,
+  "test_prediction_hash_unchanged": true,
+  "checked_at_utc": "2026-11-30T22:35:25.111043+00:00"
+}

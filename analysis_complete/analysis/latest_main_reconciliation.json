@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-11-30T22:10:51.152896+00:00",
+  "all_manifest_hashes_verified": true,
+  "all_65389_2024_rto_vintages_equal_public_export": true,
+  "development_actuals_match_latest_raw_files": true,
+  "development_rows_compared": 52440,
+  "protocol_changed": false,
+  "note": "Latest main adds raw data only; same panel and all model/benchmark choices retained. Development/archive changes only make input paths portable and read the repository ISO timestamps.",
+  "pretest_code_sha256": {
+    "development.py": "6ff995351c520089ba3d43048f81b9621bb8e1b2f20d00f329a2c4665de6f648",
+    "archive.py": "2c143236a81a6c9740fe23fbfd4d61a92d83fa598f973873d471a71d118c254f"
+  }
+}
