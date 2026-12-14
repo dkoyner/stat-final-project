@@ -1,0 +1,42 @@
+# How close can course methods get to PJM's next-day demand forecast?
+
+## Group
+coolmathkids: Dwight, Reider
+
+## Changes since the proposal
+1. Data source: PJM Data Miner 2 replaces EIA-930. EIA's forecast column looks one hour out of step with its demand (shifting it cuts its 2024 error from 3.56% to 2.43%), which overstates PJM's error.
+2. We use no weather inputs; they likely explain much of the gap to PJM.
+3. One number per method: MAPE and its gap to PJM on the same hours.
+4. Intervals: paired weekly block bootstrap.
+
+## Data
+N = 61,368 hourly rows, January 2019 to December 2025, no missing hours. Output: PJM system demand (MW). Inputs: 7 (hour, weekday, month, federal-holiday flag, demand 48, 72 and 168 hours earlier), giving 44 coefficients after dummy coding. Dropped: the first 168 hours of 2019, which have no one-week lag.
+
+## Split
+Time order, no shuffling. Five expanding-window folds inside 2019-2023 (validation quarters 2022 Q4 to 2023 Q4, each trained on everything at least 48 hours earlier) choose the model. It is refit on 2019-2023 (43,608 hours) and scored on 2024 (8,784 hours). 2025 (8,760 hours) stays untouched until every choice is final; the script drops it on load. Bootstrap seed 4020.
+
+## Baseline
+Simple baseline: same hour one week earlier. Main baseline: linear regression on calendar terms plus lagged demand. Grid: lag sets {48}, {48, 168}, {48, 72, 168} hours. Forward-fold MAPE was 5.91%, 5.61% and 5.60%, so {48, 72, 168} was chosen. We used forward folds, not shuffled K-fold, which would leak future demand.
+
+## Result
+2024 MAPE with 95% intervals:
+PJM forecast: 1.58% (1.48 to 1.69), 1,465 MW.
+Same hour last week: 9.45% (8.12 to 10.92), 8,885 MW; gap to PJM 7.87 points (6.57 to 9.30).
+Linear regression: 6.16% (5.55 to 6.80), 5,764 MW; gap to PJM 4.58 points (3.99 to 5.19).
+Regression beats last-week by 3.29 points (2.36 to 4.32).
+Intervals: 53 calendar-week blocks of 2024, whole weeks resampled 10,000 times with all methods kept together; percentiles of MAPE and of the paired difference.
+
+## Issues found
+1. Hourly errors are strongly autocorrelated (lag-1 correlation 0.89 to 0.99). The weekly-block standard error is 4 to 8 times the naive one.
+2. Lags must use UTC. "Same clock hour two days ago" is only 47 hours old after spring-forward.
+3. PJM's forecast is issued 18 to 26 hours ahead, while our inputs are 48 hours old, so PJM has fresher load as well as weather.
+4. Excluding 48 irregular benchmark hours in 2024 moves PJM's MAPE from 1.584 to 1.582.
+5. The lag choice is nearly a tie, and training error (6.05%) matches validation, so the model underfits.
+
+## Next steps
+Dwight: interactions, ridge and lasso in the same forward folds.
+Reider: data checks, reproducibility, a stricter PJM forecast-timing rule, paper outline.
+Both: random forest; freeze choices before opening 2025.
+
+## Code
+https://colab.research.google.com/drive/1Yx3yyqXQjyieGiaOGRETWe9RsQkojQYp (notebook with outputs)
